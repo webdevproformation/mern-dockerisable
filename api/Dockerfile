@@ -7,6 +7,10 @@ COPY package*.json ./
 FROM base AS dev
 RUN npm install
 COPY . .
+
+HEALTHCHECK --interval=10s --timeout=3s --retries=5 \
+  CMD wget -qO- http://localhost:3000/api/health || exit 1
+
 CMD ["npm", "run", "dev"]
 
 FROM base AS prod
