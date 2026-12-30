@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      target: dev
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+      - "9229:9229"         # debugger Node
+
+  front:
+    build:
+      target: dev
+    volumes:
+      - ./front:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3000/api
